@@ -1,0 +1,237 @@
+/* Configuração base e tema de cores */
+:root {
+    --color-background: #0a0a1a;
+    --color-neon-cyan: #00ffff;
+    --color-neon-magenta: #ff00ff;
+    --color-text: #e0e0e0;
+    --color-penalty: #ffaa00; /* Laranja para penalidades */
+    --color-gold: #ffd700;
+    --color-silver: #c0c0c0;
+    --color-bronze: #cd7f32;
+    --font-main: 'Turret Road', sans-serif;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Evita barras de rolagem */
+}
+
+.game-container {
+    text-align: center;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px var(--color-neon-cyan), 0 0 10px var(--color-neon-cyan);
+    transition: text-shadow 0.5s ease; /* Transição suave para a troca de cor */
+}
+
+.neon-text {
+    color: var(--color-neon-magenta);
+    text-shadow: 0 0 5px var(--color-neon-magenta), 0 0 10px var(--color-neon-magenta);
+}
+
+canvas {
+    background-color: #000;
+    border: 2px solid var(--color-neon-cyan);
+    box-shadow: 0 0 15px var(--color-neon-cyan), inset 0 0 10px rgba(0, 255, 255, 0.2);
+    border-radius: 5px;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease; /* Transição suave */
+}
+
+.info-panel {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(10, 20, 30, 0.5);
+    border-radius: 5px;
+    font-size: 1.2em;
+    text-transform: uppercase;
+}
+
+.penalty-text {
+    color: var(--color-penalty);
+    font-weight: bold;
+}
+
+/* Animação para o Modal aparecer */
+@keyframes fadeInScaleUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Animação de brilho para o campo de texto focado */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 15px var(--color-neon-magenta); }
+    50% { box-shadow: 0 0 30px var(--color-neon-magenta); }
+    100% { box-shadow: 0 0 15px var(--color-neon-magenta); }
+}
+
+/* Estilo dos Modais com animação */
+.modal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 500px;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    background: rgba(10, 20, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-neon-cyan);
+    box-shadow: 0 0 25px var(--color-neon-cyan);
+
+    /* Inicia escondido para a animação */
+    display: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+}
+
+/* Classe para mostrar o modal com animação */
+.modal.visible {
+    display: block;
+    animation: fadeInScaleUp 0.5s forwards ease-out;
+}
+
+.modal h2 {
+    color: var(--color-neon-cyan);
+    text-shadow: 0 0 10px var(--color-neon-cyan);
+    margin-top: 0;
+    font-size: 2em;
+}
+
+.modal p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal label {
+    font-size: 0.9em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    opacity: 0.8;
+}
+
+.modal input {
+    font-family: var(--font-main);
+    width: 100%;
+    padding: 15px;
+    border-radius: 5px;
+    border: 2px solid var(--color-neon-magenta);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--color-text);
+    font-size: 1.2em;
+    text-align: center;
+    cursor: text;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.modal input:focus {
+    outline: none;
+    animation: pulseGlow 1.5s infinite;
+}
+
+/* Botão primário (Salvar) */
+.modal button[type="submit"] {
+    font-family: var(--font-main);
+    width: 100%;
+    padding: 15px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid var(--color-neon-magenta);
+    background: var(--color-neon-magenta);
+    color: var(--color-background);
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal button[type="submit"]:hover {
+    box-shadow: 0 0 20px var(--color-neon-magenta);
+}
+
+/* Botão secundário (Jogar Novamente) */
+.modal .button-secondary {
+    font-family: var(--font-main);
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 5px;
+    border: 1px solid var(--color-neon-cyan);
+    background: transparent;
+    color: var(--color-neon-cyan);
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal .button-secondary:hover {
+    background: var(--color-neon-cyan);
+    color: var(--color-background);
+    box-shadow: 0 0 20px var(--color-neon-cyan);
+}
+
+/* Estilo para botão desabilitado */
+.modal button:disabled {
+    background: #555 !important;
+    color: #999;
+    border-color: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Estilo do Ranking com colunas */
+#leaderboardList {
+    list-style-type: none;
+    padding-left: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+    font-size: 1.1em;
+}
+
+#leaderboardList li {
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(0, 255, 255, 0.3);
+}
+
+.rank-info { flex-basis: 50%; text-align: left; }
+.penalty-info { flex-basis: 25%; text-align: center; color: var(--color-penalty); }
+.time-info { flex-basis: 25%; text-align: right; }
+
+.medal {
+    margin-right: 10px;
+    font-size: 1.2em;
+    display: inline-block;
+    width: 20px;
+}
+.gold { color: var(--color-gold); }
+.silver { color: var(--color-silver); }
+.bronze { color: var(--color-bronze); }

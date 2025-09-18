@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corrida do Quadrado Neon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Turret+Road:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Corrida do Quadrado <span class="neon-text">NEON</span></h1>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="info-panel">
+            <p>Pista: <span id="currentLevel">1</span>/5</p>
+            <p>Tempo Pista: <span id="levelTime">0.000</span>s</p>
+            <p>Penalidades: <span id="penaltyCount" class="penalty-text">0</span></p>
+            <p>Tempo Total: <span id="totalTime">0.000</span>s</p>
+        </div>
+    </div>
+
+    <div id="endGameScreen" class="modal">
+        <h2>FIM DE JOGO</h2>
+        <p>Seu tempo total foi: <strong id="finalTime" class="neon-text"></strong>s</p>
+        <form id="scoreForm">
+            <label for="playerName">Insira seu nome para o ranking:</label>
+            <input type="text" id="playerName" placeholder="DIGITE SEU NOME" maxlength="10" required>
+            <button type="submit" id="submitScoreButton">SALVAR NO RANKING</button>
+        </form>
+        <button id="restartButton" class="button-secondary">JOGAR NOVAMENTE</button>
+    </div>
+
+    <div id="leaderboardScreen" class="modal">
+        <h2>RANKING - TOP 100</h2>
+        <ol id="leaderboardList"></ol>
+        <button id="playAgainFromLeaderboardButton" class="button-secondary">JOGAR NOVAMENTE</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
